@@ -61,6 +61,8 @@ Here's a set of different templates for common use-cases
 ```
 
 ### Magic Item
+```hbs
 <h1 id="name">{{{name}}}</h1>
 <p>{{#if description}}<em>{{{description}}}</em>{{/if}}</p>
 <p>{{#each traits}} <strong>{{{name}}}.</strong> {{{description}}} {{/each}}</p>
+```
