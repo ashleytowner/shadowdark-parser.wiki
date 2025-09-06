@@ -11,8 +11,7 @@ Here's a set of different templates for common use-cases
 **AC** {{ac}}{{#if armor}} ({{{armor}}}){{/if}}, **HP** {{hp}}, **ATK** {{#each attacks}}{{#each this}}{{#if quantity}}{{quantity}} {{/if}}{{{name}}}{{#if range}} ({{range}}){{/if}} {{bonus}}{{#if damage}} ({{{damage}}}){{/if}}{{#unless @last}} and {{/unless}}{{/each}}{{#unless @last}} or {{/unless}}{{/each}}, **MV** {{movementDistance}}{{#if movementType}} ({{{movementType}}}){{/if}}, **S** {{signedNumber strength}}, **D** {{signedNumber dexterity}}, **C** {{signedNumber constitution}}, **I** {{signedNumber intelligence}}, **W** {{signedNumber wisdom}}, **Ch** {{signedNumber charisma}}, **AL** {{firstChar alignment}}, **LV** {{level}}
 
 {{#each traits}}
-  **{{{name}}}.**
-  {{{description}}}
+**{{{name}}}.** {{{description}}}
 
 {{/each}}
 ```
@@ -38,8 +37,7 @@ Here's a set of different templates for common use-cases
 {{#if description}}*{{{description}}}*{{/if}}
 
 {{#each traits}}
-  **{{{name}}}.**
-  {{{description}}}
+**{{{name}}}.** {{{description}}}
 
 {{/each}}
 ```
