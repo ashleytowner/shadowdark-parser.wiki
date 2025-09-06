@@ -164,6 +164,83 @@ const table = parseRollTable(`
 `, "Random Encounters");
 ```
 
+## Handlebars Template Processing
+
+The library includes built-in support for processing parsed data through Handlebars templates, making it easy to format output for various use cases.
+
+### `getTemplateFromFile(filename: string)`
+
+Loads and compiles a Handlebars template from a file.
+
+**Parameters:**
+- `filename` (string): Path to the template file
+
+**Returns:** Compiled Handlebars template function
+
+**Example:**
+```typescript
+import getTemplateFromFile from 'shadowdark-parser/handlebars';
+import { parseStatblock } from 'shadowdark-parser';
+
+const template = getTemplateFromFile('./monster.hbs');
+const monster = parseStatblock(monsterText);
+const formattedOutput = template(monster);
+```
+
+### Custom Helpers
+
+#### `signedNumber`
+Ensures numbers always display with a + or - sign.
+
+```handlebars
+Strength: {{signedNumber strength}}
+<!-- Output: Strength: +3 or Strength: -2 -->
+```
+
+#### `firstChar`
+Returns the first character of a string.
+
+```handlebars
+Alignment: {{firstChar alignment}}
+<!-- Output: Alignment: N (for Neutral) -->
+```
+
+#### `eq`
+Tests equality between two values.
+
+```handlebars
+{{#if (eq type "monster")}}
+This is a monster!
+{{/if}}
+```
+
+### Template Example
+
+Here's an example template that formats a monster statblock:
+
+```handlebars
+# {{{name}}}
+{{#if description}}*{{{description}}}*{{/if}}
+
+**AC** {{ac}}{{#if armor}} ({{{armor}}}){{/if}}, **HP** {{hp}}, **ATK** {{#each attacks}}{{#each this}}{{#if quantity}}{{quantity}} {{/if}}{{{name}}}{{#if range}} ({{range}}){{/if}} {{bonus}}{{#if damage}} ({{{damage}}}){{/if}}{{#unless @last}} and {{/unless}}{{/each}}{{#unless @last}} or {{/unless}}{{/each}}, **MV** {{movementDistance}}{{#if movementType}} ({{{movementType}}}){{/if}}, **S** {{signedNumber strength}}, **D** {{signedNumber dexterity}}, **C** {{signedNumber constitution}}, **I** {{signedNumber intelligence}}, **W** {{signedNumber wisdom}}, **Ch** {{signedNumber charisma}}, **AL** {{firstChar alignment}}, **LV** {{level}}
+
+{{#each traits}}
+**{{{name}}}.** {{{description}}}
+
+{{/each}}
+```
+
+This would output formatted markdown for a monster like:
+
+```markdown
+# STINGBAT
+*Darting, orange insect-bat with four wings and needlelike beak.*
+
+**AC** 12, **HP** 4, **ATK** 1 beak +2 (1d4 + blood drain), **MV** near (fly), **S** -2, **D** +2, **C** +0, **I** -2, **W** +0, **Ch** -2, **AL** N, **LV** 1
+
+**Blood Drain.** Attach to bitten target; auto-hit the next round. DC 9 STR on turn to remove.
+```
+
 ## Data Types
 
 ### Monster
@@ -304,7 +381,3 @@ try {
   console.error("Failed to parse:", error.message);
 }
 ```
-
-## TypeScript Support
-
-Full TypeScript support is included with detailed type definitions for all entities and their properties. The library is written in TypeScript and provides excellent IntelliSense support.
