@@ -21,7 +21,7 @@ Here's a set of different templates for common use-cases
 ```md
 # {{{name}}}
 
-*Tier {{tier}}{{#each classes}}, {{{this}}}{{/each}}*
+*Tier {{tier}}{{#each classes}}, {{{class}}}{{#unless (eq alignment "*")}} ({{firstChar alignment}}){{/unless}}{{/each}}*
 
 **Duration:** {{duration}}
 **Range:** {{range}}
@@ -60,7 +60,7 @@ Here's a set of different templates for common use-cases
 	{{#if (eq type "spell") }}
 # {{{name}}}
 
-*Tier {{tier}}{{#each classes}}, {{{this}}}{{/each}}*
+*Tier {{tier}}{{#each classes}}, {{{class}}}{{#unless (eq alignment "*")}} ({{firstChar alignment}}){{/unless}}{{/each}}*
 
 **Duration:** {{duration}}
 **Range:** {{range}}
@@ -132,7 +132,7 @@ Here's a set of different templates for common use-cases
 
 ```hbs
 <h1>{{{name}}}</h1>
-<p><em>Tier {{tier}}{{#each classes}}, {{{this}}}{{/each}}</em></p>
+<p><em>Tier {{tier}}{{#each classes}}, {{{class}}}{{#unless (eq alignment "*")}} ({{firstChar alignment}}){{/unless}}{{/each}}</em></p>
 <p><strong>Duration:</strong> {{duration}} <strong>Range:</strong> {{range}}</p>
 <p>{{{description}}}</p>
 ```
@@ -195,7 +195,7 @@ Here's a set of different templates for common use-cases
 {{/if}}
 {{#if (eq type "spell") }}
 	<h1>{{{name}}}</h1>
-	<p><em>Tier {{tier}}{{#each classes}}, {{{this}}}{{/each}}</em></p>
+	<p><em>Tier {{tier}}{{#each classes}}, {{{class}}}{{#unless (eq alignment "*")}} ({{firstChar alignment}}){{/unless}}{{/each}}</em></p>
 	<p><strong>Duration:</strong> {{duration}} <strong>Range:</strong> {{range}}</p>
 	<p>{{{description}}}</p>
 {{/if}}

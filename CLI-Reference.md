@@ -244,7 +244,7 @@ AC {{ac}}, HP {{hp}}
 ```handlebars
 {{#each this}}
 ### {{name}}
-*Tier {{tier}}, {{classes}}*
+*Tier {{tier}}{{#each classes}}, {{class}}{{#unless (eq alignment "*")}} ({{firstChar alignment}}){{/unless}}{{/each}}*
 - **Duration:** {{duration}}
 - **Range:** {{range}}
 

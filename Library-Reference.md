@@ -288,7 +288,10 @@ type Spell = {
   type: "spell";
   name: string;
   tier: number;
-  classes: string[];
+  classes: {
+    class: string;
+    alignment: "Lawful" | "Neutral" | "Chaotic" | "*";
+  }[];
   duration: string;
   range: string;
   description: string;

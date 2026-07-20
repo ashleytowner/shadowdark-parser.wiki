@@ -34,6 +34,14 @@ This returns the first character of any string, e.g. `Lawful` => `L`
 <b>Alignment:</b> {{firstChar alignment}}
 ```
 
+## Spell Classes
+
+Spell `classes` are an array of objects with a `class` and `alignment` property. An `alignment` of `"*"` means the spell is available to that class regardless of alignment.
+
+```hbs
+Tier {{tier}}{{#each classes}}, {{class}}{{#unless (eq alignment "*")}} ({{firstChar alignment}}){{/unless}}{{/each}}
+```
+
 ## Bulk Templates
 
 Since bulk data is an array, the template needs to iterate through all of the items with an `{{#each this}}`, and since bulk data can have multiple types of data in the array, checking which type of entry you're dealing with can be helpful. Here's a skeleton of a bulk template, see the [Example Handlebars Templates](https://github.com/ashleytowner/shadowdark-parser/wiki/Example-Handlebars-Templates) page for more fleshed-out versions:
